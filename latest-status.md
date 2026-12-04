@@ -14,28 +14,27 @@
 
 ## 📋 สิ่งที่ต้องทำต่อ
 
-> **▶ ทำต่อตอนนี้:** S1-01 Amie ตอบคำถามค้างใน `beans/_QUESTIONS.md` เริ่มจาก Q-005 (ลำดับงาน) และ Q-001 (schema คลังศัพท์) (Amie)
+> **▶ ทำต่อตอนนี้:** Amie ตั้งชื่อเซลล์ Ribosome 2 ตัว (S2-01 · S2-02 แยกกันตาม D-023) แล้วเปิดแชทใหม่ให้ตัวของ S2-01 ก่อน (Amie)
 
 ### กำลังทำ
 | งาน | ใคร |
 |---|---|
-| ตั้ง Beans ให้ DailyFootsteps (ตั้งไฟล์ + commit แล้ว · รอ Amie ตอบคำถาม) | [DF-Golgi] |
+| ตั้ง Beans ให้ DailyFootsteps (ตั้งไฟล์ + commit + push แล้ว · Q-001, Q-002, Q-005, Q-008 ปิดแล้ว · รอ Amie เปิดเซลล์ Ribosome) | [DF-Golgi] |
 
 ### ขั้นที่ 1: ตั้งระบบทีมให้พร้อมผลิต
 | # | งาน | ใคร | แท็ก |
 |---|---|---|---|
-| S1-01 | ตอบคำถาม Q-001 ถึง Q-012 · ข้อที่ block งาน: Q-001 · Q-005 · Q-008 | Amie | beans |
-| S1-02 | ติดตั้ง Circuit Breaker เต็มระบบ (D-016) · ลำดับรอ Q-005 · ถามเรื่องบทผู้ตรวจ / เทสเตอร์ตอนเปิดเซลล์ | [DF-ER] (ยังไม่เปิดเซลล์) | test |
+| S1-01 | ตอบคำถามที่เหลือ Q-003, Q-004, Q-006 ถึง Q-012 (ไม่มีข้อไหน block งานผลิตแล้ว · Q-001, Q-002, Q-005, Q-008 ตอบแล้ว → D-022, D-021, D-019, D-020) | Amie | beans |
+| S1-02 | ติดตั้ง Circuit Breaker เต็มระบบ (D-016) · **ทำหลัง S2-01 merge คลังศัพท์ (D-019)** · ถามเรื่องบทผู้ตรวจ / เทสเตอร์ตอนเปิดเซลล์ | [DF-ER] (ยังไม่เปิดเซลล์) | test |
 | S1-03 | ติด LS Stop hook + `.claude/settings.json` + `.gitignore` `.claude/.status-checked` (D-018) และ secret-scan (D-015) | [DF-ER] (ยังไม่เปิดเซลล์) | tooling |
-| S1-04 | push commit การตั้ง Beans ขึ้น GitHub (D-015: รอ Amie ลองเองแล้วบอกให้ push) | Amie สั่ง → [DF-Golgi] | git |
 
 ### ขั้นที่ 2: ปิด Phase 1 (MVP เก็บข้อมูลในเครื่อง)
 | # | งาน | ใคร | แท็ก |
 |---|---|---|---|
-| S2-01 | merge คลังศัพท์เยอรมัน 46 คำ (`german-vocab/`) เข้าแอป (D-017) · รอ Q-001 + Q-005 | [DF-Ribosome-<Amie ตั้งชื่อ>] (ยังไม่เปิดเซลล์) | vocab |
-| S2-02 | แก้ streak ที่นับวันแบบ UTC (`src/lib/storage.ts:12`) · รอ Q-002 | ยังไม่กำหนด | bug |
+| S2-01 | merge คลังศัพท์เยอรมัน 46 คำ (`german-vocab/`) เข้าแอป (D-017) · ทำก่อน S1-02 (D-019) · schema ตาม D-022 · พร้อมเริ่ม รอ Amie เปิดเซลล์ | [DF-Ribosome-<Amie ตั้งชื่อ>] (ยังไม่เปิดเซลล์ · D-023) | vocab |
+| S2-02 | แก้ streak ให้นับวันตามเวลาเครื่อง ไม่ใช่ UTC (`src/lib/storage.ts:12` `todayStr()`) · ทำใน Phase 1 (D-021) | [DF-Ribosome-<Amie ตั้งชื่อ>] อีกตัว (ยังไม่เปิดเซลล์ · D-023) · `storage.ts` ต่อคิวหลัง S2-01 ใน `_LOCK.md` | bug |
 | S2-03 | แก้ `.claude/launch.json` ให้รันแอปด้วย Vite · รอ Q-003 | [DF-ER] | tooling |
-| S2-04 | ลอง AI review จริงด้วย key ของ Amie (ใส่ key ใน `server/.env` เอง) | Amie | ai |
+| S2-04 | ลอง AI review จริงด้วย key ของ Amie (ใส่ key ใน `server/.env` เอง) · เป็นเงื่อนไขปิดงานตาม DoD "เชื่อมกับ AI แล้ว" (D-020) | Amie | ai |
 
 ### ยังไม่ได้ทดสอบ (ไม่ได้อยู่ในขั้นไหนข้างบน)
 | เรื่อง | หมายเหตุ |
@@ -62,6 +61,7 @@
 | localStorage | key `df_state` · state version `2` (`src/lib/config.ts`) |
 | ล้างข้อมูลในเครื่อง | `localStorage.removeItem('df_state'); location.reload();` |
 | ตรวจสารบัญ Beans | `python3 beans/docscheck.py` |
+| GitHub remote | `git@github.com:AmySalami/Daily-footsteps.git` (SSH · ใช้ key `~/.ssh/id_ed25519` แบบเดียวกับ Tarot Shake) |
 
 ---
 
@@ -114,7 +114,7 @@
 
 | เมื่อไหร่ | งาน |
 |---|---|
-| 2026-12-04 | ตั้ง Beans: ตัวย่อ DF · DF-Golgi · ไล่จุดขัด 7 ข้อ (D-011 ถึง D-018) · PRD ย้ายเป็น `beans/00-charter.md` · เริ่มใช้ LS · commit ลง main (ยังไม่ push) [DF-Golgi] |
+| 2026-12-04 | ตั้ง Beans: ตัวย่อ DF · DF-Golgi · ไล่จุดขัด 7 ข้อ (D-011 ถึง D-018) · PRD ย้ายเป็น `beans/00-charter.md` · เริ่มใช้ LS · commit + push `86d8e01` · เปลี่ยน remote เป็น SSH [DF-Golgi] |
 | 2026-12-04 | export คลังศัพท์เยอรมัน 46 คำจาก claude.ai มาไว้ที่ `german-vocab/` (ยังไม่ commit) |
 | 2026-08-08 | E9 + E6 AI proxy + review จริง มี mock สำรอง · แก้ `.gitignore` กัน `.env` ทุกแบบ |
 | 2026-08-08 | E1 โครงแอป · E3 Workspace · E2+E4+E5 วงฝึกเขียน · E7 คลังคำศัพท์ |
@@ -124,4 +124,5 @@
 
 ## 📌 บทเรียน
 
+- push ผ่าน HTTPS ไม่ได้ (Keychain ไม่มี login GitHub) · ใช้ remote แบบ SSH ซึ่ง key ในเครื่อง login เป็น AmySalami อยู่แล้ว · ก่อนสรุปว่า "ต้อง login ใหม่" ให้เช็ค `ssh -T git@github.com` และดู remote ของโปรเจกต์อื่นก่อน
 - เทส proxy โดยไม่มี key ได้แค่ทาง fallback · ทางที่ AI ตอบจริงต้องให้ Amie ลองเอง
