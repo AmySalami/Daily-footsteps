@@ -6,7 +6,7 @@ a personal vocabulary list. Come back every day to grow your trail of cat-paw fo
 
 Languages at launch: **German 🇩🇪** and **English 🇬🇧**.
 
-> See [PRD.md](PRD.md) — the living product doc (vision, epics, decisions, roadmap).
+> Product charter (vision, epics, scope): [beans/00-charter.md](beans/00-charter.md) · decisions: [beans/_DECISIONS.md](beans/_DECISIONS.md) · current status & next steps: [latest-status.md](latest-status.md). The project runs on the Beans team system (see [CLAUDE.md](CLAUDE.md)).
 
 ## Status: Production build — core app complete (E1–E9)
 
